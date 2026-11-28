@@ -1,0 +1,26 @@
+# Core runtime dependencies for ingestion and Beam/Dataflow pipelines.
+#
+# BEFORE INSTALLING: Python 3.12 is the provisional dev version. Verify that the
+# chosen apache-beam release supports Python 3.12 AND that Dataflow supports
+# that Beam SDK version:
+#   https://cloud.google.com/dataflow/docs/support/sdk-version-support-status
+# Then pin exact versions (pip freeze) once a working environment is verified.
+#
+# NOT included on purpose:
+#   - apache-airflow: install separately with its official constraints file (see orchestration/README.md)
+#   - pyspark: provided by the Dataproc image at runtime (see transformations/pyspark/README.md)
+
+# HTTP clients for Jolpica and OpenF1 APIs
+requests>=2.31
+
+# Apache Beam with GCP IO connectors (GCS, BigQuery, Pub/Sub) for Dataflow.
+# Also pulls in compatible google-cloud-* client libraries.
+apache-beam[gcp]>=2.60
+
+# Explicit GCP clients used by ingestion code outside Beam
+google-cloud-storage
+google-cloud-bigquery
+google-cloud-pubsub
+
+# Load local, non-secret configuration from .env
+python-dotenv>=1.0

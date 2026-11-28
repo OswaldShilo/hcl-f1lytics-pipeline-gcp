@@ -1,0 +1,121 @@
+# =========================================================
+# Secrets & credentials — NEVER commit these
+# JSON files are NOT ignored globally: schemas, configs and
+# test fixtures must stay trackable. Only credential-shaped
+# JSON filenames are excluded below.
+# =========================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+# GCP service account keys and ADC files
+*service-account*.json
+*service_account*.json
+*serviceaccount*.json
+*credentials*.json
+*-key.json
+*_key.json
+*-sa-key*.json
+client_secret*.json
+application_default_credentials.json
+adc.json
+gcloud/
+.gcloud/
+
+# =========================================================
+# Python
+# =========================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+*.whl
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# Test / lint / type-check caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# =========================================================
+# Local data — raw/processed data lives in GCS, not Git
+# Text formats (CSV/JSON/JSONL) are ignored only inside local
+# data folders, so small samples elsewhere remain trackable.
+# =========================================================
+data/
+downloads/
+output/
+tmp/
+# Binary/columnar and archive formats are never source files
+*.parquet
+*.avro
+*.orc
+*.zip
+*.gz
+*.tar
+# Explicitly allow small, deliberate test fixtures and sample data
+!tests/fixtures/**
+!docs/samples/**
+
+# =========================================================
+# Logs & runtime output
+# =========================================================
+logs/
+*.log
+# Apache Beam local runner output
+beam-temp-*/
+# Airflow local home
+airflow/
+airflow.db
+airflow.cfg
+airflow-webserver.pid
+unittests.cfg
+# Spark local output
+spark-warehouse/
+metastore_db/
+derby.log
+
+# =========================================================
+# Terraform state — no IaC in this repo yet; kept as a safety
+# net so state files (which can contain secrets) never leak.
+# =========================================================
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# =========================================================
+# Editors / OS
+# =========================================================
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
